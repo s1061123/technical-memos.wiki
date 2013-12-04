@@ -1,5 +1,5 @@
 # Beginnings
-As a part fo "Wakame Users Group Advent Calendar 2013", this article describes "how to install wakame-vdc,  IaaS (Infrastructure as a Service) cloud computing framework in Gentoo linux, the one of common linux distributions.
+This article describes "how to install wakame-vdc,  IaaS (Infrastructure as a Service) cloud computing framework in Gentoo linux, the one of common linux distributions.
 
 Technical summary for wakame-vdc is described in following URL:
 - http://en.wikipedia.org/wiki/Wakame-vdc
