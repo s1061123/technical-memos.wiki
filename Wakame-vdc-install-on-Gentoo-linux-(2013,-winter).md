@@ -257,8 +257,8 @@ Alias /images ${VDC_ROOT}/tmp/images
 ```
 
 
-## vdc.shその他の修正
-wakame-vdcを起動するためのvdc.shにいくつかの修正が必要になります。
+## tests/vdc.shその他の修正
+wakame-vdcを起動するためのtests/vdc.shにいくつかの修正が必要になります。
 基本的にはpathの修正と使わない機能のコメントアウトです。
 wakame_vdc_p1.diff
 ```diff
@@ -346,7 +346,7 @@ index 429ec5f..9e723b5 100755
  dhcp_server=${dhcp_server:-${ipaddr}}
 ```
 
-以下のpatchをwakame-vdcに当てます。
+以上のdiffをpatchを使ってwakame-vdcに当てます。
 ```
 vgen1 wakame-vdc # patch -p1 < ../wakame-vdc-work/wakame_vdc_p1.diff
 ```
