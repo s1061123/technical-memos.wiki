@@ -1,4 +1,4 @@
-これはWakame Users Group Advent Calendar 2013の一部です。
+これは[Wakame Users Group Advent Calendar 2013](http://atnd.org/events/45749)の一部です。
 
 ここではwakame-vdcを一般的なLinuxのディストリビューションであるgentoo linuxで動かす手順について説明します。
 
