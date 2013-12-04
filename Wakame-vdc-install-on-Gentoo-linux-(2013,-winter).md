@@ -351,6 +351,12 @@ index 429ec5f..9e723b5 100755
 vgen1 wakame-vdc # patch -p1 < ../wakame-vdc-work/wakame_vdc_p1.diff
 ```
 
+## /etc/profileの設定
+PATHの設定にWakame-vdcのrubyのパスを追加します。これやらないと微妙に動かないんですよね。おそらく問題はGNU screenからの実行のあたり。
+```
+export PATH=${PATH}:/root/wakame-vdc/ruby/bin/
+```
+
 # wakame-vdcを起動させる
 ここでは上の章で行なった設定を使ってついにwakame-vdcを起動させます。
 
