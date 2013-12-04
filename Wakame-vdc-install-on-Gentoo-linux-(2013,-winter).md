@@ -366,7 +366,6 @@ export PATH=${PATH}:/root/wakame-vdc/ruby/bin/
 初めて./tests/vdc.shを起動するとデモ用のイメージをダウンロードするため
 にいくらか時間がかかるようです。
 ```
-vgen1 wakame-vdc # export PATH=${PATH}:/root/wakame-vdc/ruby/bin
 gen1 wakame-vdc # ./tests/vdc.sh
 (略)
 ```
