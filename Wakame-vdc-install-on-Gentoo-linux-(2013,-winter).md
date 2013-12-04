@@ -141,9 +141,15 @@ touch build-ruby-stamp
 vgen1 wakame-vdc #
 ```
 
+## /etc/profileの設定
+PATHの設定にWakame-vdcのrubyのパスを追加します。これやらないと後のステップが微妙にめんどいんですよね…
+修正したら一度ログアウトするなりして変更を有効にしましょう。
+```
+export PATH=${PATH}:/root/wakame-vdc/ruby/bin/
+```
+
 ## gem パッケージのインストール
-まず始めにwakame-vdcのdcmgr内のtremaが必要とするパッケージをインストールする必要があ
-ります。
+まず始めにwakame-vdcのdcmgr内のtremaが必要とするパッケージをインストールする必要があります。
 ```shell
 vgen1 wakame-vdc # ./ruby/bin/gem install reek roodi flog flay yard 
 (略)
@@ -153,7 +159,6 @@ vgen1 wakame-vdc # ./ruby/bin/gem install reek roodi flog flay yard
 wakame-vdcでは各プロセス毎にbundleを使用してパッケージをマネージしています。
 ここではそれぞれに必要なパッケージをインストールしていきます。
 ```shell
-vgen1 wakame-vdc # export PATH=${PATH}:/root/wakame-vdc/ruby/bin
 vgen1 wakame-vdc # for i in `find . -name "Gemfile"` ; do pushd `dirname $i`;  /root/wakame-vdc/ruby/bin/bundle install; popd; done
 (略)
 ```
@@ -351,11 +356,6 @@ index 429ec5f..9e723b5 100755
 vgen1 wakame-vdc # patch -p1 < ../wakame-vdc-work/wakame_vdc_p1.diff
 ```
 
-## /etc/profileの設定
-PATHの設定にWakame-vdcのrubyのパスを追加します。これやらないと微妙に動かないんですよね。おそらく問題はGNU screenからの実行のあたり。
-```
-export PATH=${PATH}:/root/wakame-vdc/ruby/bin/
-```
 
 # wakame-vdcを起動させる
 ここでは上の章で行なった設定を使ってついにwakame-vdcを起動させます。
