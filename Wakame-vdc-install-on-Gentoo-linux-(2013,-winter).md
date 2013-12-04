@@ -381,7 +381,7 @@ screenのエスケープは"Ctrl+z"になっていますので全てのプロセ
 これで"http://<VMのIPアドレス>:9000/"をブラウザで開いて下さい。
 下記のような画面が出れば成功です!
 UserとPassにdemoを入れればログインすることができます。
-
+![Wakame-vdc top page screenshot](https://raw.github.com/s1061123/technical-memos/master/wiki_images/wakame_screen01.png)
 
 
 # まとめ
