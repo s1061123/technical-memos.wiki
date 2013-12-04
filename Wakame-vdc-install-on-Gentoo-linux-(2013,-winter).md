@@ -18,7 +18,6 @@
 - Memory: 4G
 
 # Gentooをセットアップする
--------------------------
 まずは通常の手順でGentooをセットアップしてください。
 インストールの方法については下記の記事が参考になります。
  - http://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?full=1
@@ -40,7 +39,6 @@ options kvm_amd nested=1
 ```
 
 # 必要そうなソフトを入れる
--------------------------
 wakame-vdcが動作するために必要そうなソフトをインストールします
 ```shell
 vgen1 ~ # emerge --autounmask-write git rabbitmq-server nginx ebtables iptables ethtool vconfig \
@@ -99,7 +97,6 @@ http://forums.gentoo.org/viewtopic-p-7442402.html
 
 
 # wakame-vdcを入れる
--------------------------
 ここでは実際にwakame-vdcをインストールして、動かすようにします。
 以下では下記の方針でインストールをします。変更したい方は適宜変更して下さい。
 wakame-vdc: /root/wakame-vdc
@@ -355,7 +352,6 @@ vgen1 wakame-vdc # patch -p1 < ../wakame-vdc-work/wakame_vdc_p1.diff
 ```
 
 # wakame-vdcを起動させる
--------------------------
 ここでは上の章で行なった設定を使ってついにwakame-vdcを起動させます。
 
 ## vdc.sh 起動!
