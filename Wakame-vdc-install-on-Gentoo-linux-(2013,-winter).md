@@ -1,4 +1,5 @@
-これは[Wakame Users Group Advent Calendar 2013](http://atnd.org/events/45749)の一部です。
+これは[Wakame Users Group Advent Calendar 2013](http://atnd.org/events/45749)の12/5日分です。
+12/4は@hansodeさんによる[Wakame-VDCにおける継続的改善(1/n) 継続的パッケージビルド](http://blog.hansode.org/archives/52613038.html)でした。
 
 ここではwakame-vdcを一般的なLinuxのディストリビューションであるgentoo linuxで動かす手順について説明します。
 
