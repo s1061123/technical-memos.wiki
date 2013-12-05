@@ -1,31 +1,31 @@
 # Beginnings
-This article describes "how to install wakame-vdc,  IaaS (Infrastructure as a Service) cloud computing framework in Gentoo linux, the one of common linux distributions.
+This article describes "how to install Wakame-vdc,  IaaS (Infrastructure as a Service) cloud computing framework in Gentoo Linux, one of the common Linux distributions.
 
-Technical summary for wakame-vdc is described in following URL:
+Technical summary for Wakame-vdc is described in following URL:
 - http://en.wikipedia.org/wiki/Wakame-vdc
 - https://github.com/axsh/wakame-vdc/wiki
 
-The goal of this aritcle is limited to following things:
- - prepare for install wakame-vdc
- - install wakame-vdc from github
- - verify all services (daemons) works with no error.
+The goal of this article is limited to following things:
+ - prepare for install Wakame-vdc
+ - install Wakame-vdc from github
+ - verify that all services (daemons) work without errors.
 
-This aritcle focuses "work the services" first, so the aritcle does not guarantee the correctness. Please let me know if you have mistake or comments. I will update it.
+This article focuses on getting the services to start. It does not guarantee that Wakame-vdc will work correctly. Please let me know if you find mistakes or have comments. I will update it.
 
 ## Target platform
-The target platform is gentoo linux, running under kvm(qemu), with following spec:
+The target platform is Gentoo Linux, running under kvm(qemu), with the following specifications:
 - CPU: x86_64 x 4
 - HDD: 20G
 - Memory: 4G
 
 # Setup Gentoo Linux
-Install Gentoo Linux on above kvm, virtual machine.
+Install Gentoo Linux on the above virtual machine.
 
-Following pages describes how to install gentoo.
+The following pages describes how to install Gentoo.
  - http://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?full=1 (in English)
  - http://www.gentoo.org/doc/ja/handbook/handbook-amd64.xml?full=1 (in Japanese)
 
-At that time, following kernel features are recommend to activate because wakame-vdc requires.
+After installing, Wakame-vdc requires you to activate the following kernel features.
 + kvm
 + virtio
 + lxc
@@ -34,15 +34,15 @@ At that time, following kernel features are recommend to activate because wakame
 + OpenVZ
 
 ## Activate nested kvm
-To activate nested kvm, modify /etc/modprove.d/kvm.conf as following:
+To activate nested kvm, modify /etc/modprove.d/kvm.conf to contain the following:
 ```
 #/etc/modprove.d/kvm.conf
-options kvm_interl nested=1
+options kvm_intel nested=1
 options kvm_amd nested=1
 ```
 
-## Install required software thorugh portage
-Install sevaral portage which wakame-vdc requires.
+## Install the required software through portage
+Install these portage packages that Wakame-vdc requires.
 ```shell
 vgen1 ~ # emerge --autounmask-write git rabbitmq-server nginx ebtables iptables ethtool vconfig \
          curl openssl dnsmasq libxml2 libxslt erlang sqlite app-emulation/qemu dosfstools \
@@ -54,7 +54,7 @@ vgen1 ~ # emerge git rabbitmq-server nginx ebtables iptables ethtool vconfig cur
           app-misc/screen iproute2 open-iscsi wireshark openvswitch vzctl mysql mod_proxy_html
 ```
 
-Please wait for the finish the portage build and fix it if some of them are failed.
+Please wait for the portage build to finish and fix any errors that you might encounter.
 
 
 ## Install Apache
@@ -64,8 +64,8 @@ APACHE2_MODULES="proxy proxy_ajp proxy_balancer proxy_connect proxy_ftp proxy_ht
 ```
 
 ## Configure MySQL
-Installed MySQL requires configuration. Execute emerge with "--config" option. Keep empty for MySQL root password.
-い。
+The MySQL that we just installed requires some configuration. Execute emerge with the "--config" option. Keep the MySQL root password empty.
+
 ```shell
 vgen1 wakame-vdc # emerge --config =dev-db/mysql-5.1.70
 
@@ -80,7 +80,7 @@ Configuring pkg...
     >
 ```
 
-In addition, add following configuration in /etc/mysql/my.cnf:
+In addition, add the following configuration in /etc/mysql/my.cnf:
 ```
 #/etc/mysql/my.cnf
 [mysqld]
@@ -91,19 +91,19 @@ binlog-format = mixed
 If you failed to install openvswitch, following post may fix it.
 http://forums.gentoo.org/viewtopic-p-7442402.html
 
-If you failed moreover, you may install without portage from .tar.gz archives.
+If it still fails, you may install it without portage from .tar.gz archives.
 
 
 # Download Wakame-vdc
-This section downloads wakame-vdc from github, changes the configuration files and so on.
+This section downloads Wakame-vdc from github, changes the configuration files and so on.
 
-This article assumes that the Wakame-vdc's target directory as following.
-Of course, you can install other directory.
-wakame-vdc: /root/wakame-vdc
+This article assumes that the Wakame-vdc's target directory is the following.
+Of course, you can install to another directory.
+Wakame-vdc: /root/wakame-vdc
 config files: /etc/wakame-vdc
 
 ## Pull wakame-vdc from github
-wakame-vdc is very active project, so let's pull the tree and checkout the latest stable version (at Dec 2013), ref/tags/v13.08.0.
+Wakame-vdc is a very active project, so let's pull the tree and checkout the latest stable version (at Dec 2013), ref/tags/v13.08.0.
 ```shell
 vgen1 ~ #git clone https://github.com/axsh/wakame-vdc.git
 (snip)
@@ -143,20 +143,20 @@ touch build-ruby-stamp
 vgen1 wakame-vdc #
 ```
 ## Add PATH in /etc/profile
-Add above ruby path into PATH in /etc/profile and activate the changes.
+Add the above ruby path into PATH in /etc/profile and activate the changes.
 ```
 export PATH=${PATH}:/root/wakame-vdc/ruby/bin/
 ```
 
 ## Install Gem Package
-gem (officialy called rubygem) is package system for ruby. Wakame-vdc requires several package so install these packages as following:
+gem (officialy called rubygem) is a packaging system for ruby. Wakame-vdc requires several packages so install these packages as follows:
 ```shell
 vgen1 wakame-vdc # ./ruby/bin/gem install reek roodi flog flay yard 
 (略)
 ```
 
 ## Install Bundler Package
-Bundler is ruby package manager par application level and it is used in wakame-vdc. Following commands install required packages for each wakame-vdc's processes.
+Bundler is a ruby package manager on application level and it is used in Wakame-vdc. The following commands install required packages for each of Wakame-vdc's processes.
 ```shell
 vgen1 wakame-vdc # for i in `find . -name "Gemfile"` ; do pushd `dirname $i`;  /root/wakame-vdc/ruby/bin/bundle install; popd; done
 (snip)
@@ -178,13 +178,13 @@ vgen1 config # cp -f sta.conf.example /etc/wakame-vdc/sta.conf
 vgen1 config # cp -f hva.conf.example /etc/wakame-vdc/hva.conf
 ```
 
-For frontend process, copy following configuration.
+For the frontend process, copy following configuration.
 ```shell
 vgen1 wakame-vdc # cd ./frontend/admin/config
 vgen1 config # cp admin.yml.example admin.yml
 ```
 
-For hva process.
+For the hva process.
 ```shell
 vgen1 dcmgr # mkdir /var/lib/wakame-vdc
 vgen1 dcmgr # mkdir /var/lib/wakame-vdc/instances
@@ -197,7 +197,7 @@ vgen1 wakame-vdc # mkdir tmp
 vgen1 wakame-vdc # mkdir tmp/images
 ```
 
-Copy following configuration and save it as tmp/apache-proxy.conf.
+Copy the following configuration and save it as tmp/apache-proxy.conf.
 ```
 # tmp/apache-proxy.conf
 # Minimal apache configuration for image storage.
@@ -258,7 +258,7 @@ Alias /images ${VDC_ROOT}/tmp/images
 ```
 
 ## Modify tests/vdc.sh
-tests/vdc.sh is the driver for wakame-vdc, mainly targetted to CentOS/RedHat Linux, so minor change is required for Gentoo linux to adapt it, as following.
+tests/vdc.sh is a script to set up a Wakame-vdc environment on one machine. It's mainly targetted to CentOS/RedHat Linux, so a minor change is required for Gentoo Linux. Apply the change as follows.
 
 wakame_vdc_p1.diff
 ```diff
@@ -352,31 +352,30 @@ vgen1 wakame-vdc # patch -p1 < ../wakame-vdc-work/wakame_vdc_p1.diff
 ```
 
 # Run Wakame-vdc!
-With above changes, this section trys to run wakame-vdc!
+With the above changes, this section tries to run Wakame-vdc!
 
 ## Invoke tests/vdc.sh
-tests/vdc.sh establish demo environment and run several daemons.
+tests/vdc.sh establishes a demo environment and runs several daemons.
 Let's run tests/vdc.sh with PATH environment changes.
-Sometimes tests/vdc.sh failed to start/restart rabbitmq, please run it manually if it fails.
+Sometimes tests/vdc.sh fails to start/restart rabbitmq, please run it manually if it fails.
 
-At the first time to run tests/vdc.sh, tests/vdc.sh copy demo images from internet so it takes several minutes/hours. Please wait...
+At the first time to run tests/vdc.sh, tests/vdc.sh downloads some demo VM images so it takes several minutes/hours. Please wait...
 
 ```
 vgen1 wakame-vdc # export PATH=${PATH}:/root/wakame-vdc/ruby/bin
 gen1 wakame-vdc # ./tests/vdc.sh
 (snip)
 ```
-You can check temporally download files in "/var/tmp/__parallel-curl.sh/", so 
-you can watch the progress from the directory.
+The temporally download files are in "/var/tmp/__parallel-curl.sh/", so if you want to, you can keep an eye on the progress in that directory.
 
-After download demo environment and setup it, tests/vdc.sh runs GNU screen to run several processes in single terminal. This GNU screen configures "escape ^z^z", so verify that all processes is in work by "<Ctrl>+z" -> "n" key combination.
+After downloading the demo environment and setting it up, tests/vdc.sh uses GNU screen to run several processes in single terminal. This GNU screen configures "escape ^z^z", so verify that all processes is in work by "<Ctrl>+z" -> "n" key combination.
 
 ## Hey, Let's See Wakame-vdc!
-Open the URL "http://<vm address>:9000/". If you see the following page, it succeed! You can login this demo environment with User/Pass = demo/demo.
+Open the URL "http://<vm address>:9000/". If you see the following page, it's working! You can log into this demo environment with User/Pass = demo/demo.
 ![Wakame-vdc top page screenshot](https://raw.github.com/s1061123/technical-memos/master/wiki_images/wakame_screen01.png)
 
 # Closing
-This article introduce 'how to install wakame-vdc in Gentoo linux.' 
-It does not include deep topic, such as 'how to use it' and 'how to configure it', so it is passed to future works.
+This article introduces 'how to install Wakame-vdc in Gentoo Linux.' 
+It does not include other topics, such as 'how to use it' and 'how to configure it'. Those might be taken care of in the future.
 
 Happy Hacking!
