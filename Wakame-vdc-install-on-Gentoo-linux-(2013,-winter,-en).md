@@ -46,11 +46,11 @@ Install these portage packages that Wakame-vdc requires.
 ```shell
 vgen1 ~ # emerge --autounmask-write git rabbitmq-server nginx ebtables iptables ethtool vconfig \
          curl openssl dnsmasq libxml2 libxslt erlang sqlite app-emulation/qemu dosfstools \
-         net-misc/ipcalc tmux app-misc/screen iproute2 open-iscsi wireshark openvswitch vzctl \
+         net-misc/ipcalc tmux bridge-utils app-misc/screen iproute2 open-iscsi wireshark openvswitch vzctl \
          mysql mod_proxy_html 
 vgen1 ~ # etc-update
 vgen1 ~ # emerge git rabbitmq-server nginx ebtables iptables ethtool vconfig curl openssl dnsmasq \
-          libxml2 libxslt erlang sqlite app-emulation/qemu dosfstools net-misc/ipcalc tmux \
+          libxml2 libxslt erlang sqlite app-emulation/qemu dosfstools net-misc/ipcalc tmux bridge-utils \
           app-misc/screen iproute2 open-iscsi wireshark openvswitch vzctl mysql mod_proxy_html
 ```
 
