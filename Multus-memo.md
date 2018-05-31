@@ -90,7 +90,7 @@ $ kubectl create -f 13_pod_case3.yml
 $ kubectl create -f 14_pod_case4.yml
 ```
 
-### Last) Destroy all vms
+## Clean up all vms
 
 ```
 <Quit to kube-master>
