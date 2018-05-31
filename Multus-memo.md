@@ -51,7 +51,7 @@ $ ansible-playbook -i inventory/vms.local.generated \
 $ ssh -i ~/.ssh/virt_host/id_vm_rsa centos@kube-master
 ```
 
-### 5) 
+### 5) Create CRDs, network attachment objects and pods with network attachments.
 
 ```
 # check node readiness
