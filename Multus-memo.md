@@ -44,3 +44,48 @@ $ ansible-playbook -i inventory/vms.local.generated \
   -e "multus_version=dev/network-plumbing-working-group-crd-change" \
   playbooks/kube-install.yml
 ```
+
+### 4) ssh into kube-master VM
+
+```
+$ ssh -i ~/.ssh/virt_host/id_vm_rsa centos@kube-master
+```
+
+### 5) 
+
+```
+# check node readiness
+$ kubectl get node -o wide
+# check all pods are ready
+$ kubectl get pod --all-namespaces -o wide
+
+# Clone multus-cni (branch dev/network-plumbing-working-group-crd-change)
+$ git clone https://github.com/intel/multus-cni.git
+$ cd multus-cni
+$ git checkout dev/network-plumbing-working-group-crd-change
+
+$ cd examples/npwg-demo-1
+# Create CRD definition 
+$ kubectl create -f 01_crd.yml
+# Create clusterrole and bind it to all node
+$ kubectl create -f 02_clusterrole.yml
+$ for n in kube-master kube-node-1 kube-node-2 kube-node-3; do
+kubectl create clusterrolebinding rolebind-multus-crd-overpowered-$n \
+     --clusterrole=multus-crd-overpowered --user=system:node:$n
+kubectl create clusterrolebinding rolebind-multus-crd-overpowered-$n-tesns1 \
+     --namespace=testns1 --clusterrole=multus-crd-overpowered --user=system:node:$n
+done
+
+# Create new namespace
+$ kubectl create -f 03_namespace1.yml
+# Create network attachment objects
+$ kubectl create -f 04_macvlan1.yml
+$ kubectl create -f 05_vlan1.yml
+$ kubectl create -f 06_flannel2.yml
+
+# Create pods that use above network attachment object.
+$ kubectl create -f 11_pod_case1.yml
+$ kubectl create -f 12_pod_case2.yml
+$ kubectl create -f 13_pod_case3.yml
+$ kubectl create -f 14_pod_case4.yml
+```
