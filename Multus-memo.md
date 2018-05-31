@@ -89,3 +89,10 @@ $ kubectl create -f 12_pod_case2.yml
 $ kubectl create -f 13_pod_case3.yml
 $ kubectl create -f 14_pod_case4.yml
 ```
+
+### Last) Destroy all vms
+
+```
+<Quit to kube-master>
+$ ansible-playbook -i inventory/virthost.inventory playbooks/vm-teardown.yml
+```
